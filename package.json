@@ -1,0 +1,42 @@
+{
+  "name": "@petal-labs/tahiti-client",
+  "version": "1.9.0",
+  "description": "Official versioned TypeScript/JavaScript (Node.js) protocol client for the Tahiti agent sandbox",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/petal-labs/tahiti-client-ts.git"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist-test/tests/*.test.js",
+    "test:unit": "tsc -p tsconfig.test.json && node --test dist-test/tests/conformance.test.js dist-test/tests/tls.test.js dist-test/tests/security.test.js dist-test/tests/cancellation.test.js",
+    "test:live": "tsc -p tsconfig.test.json && node --test dist-test/tests/live_service.test.js",
+    "test:package": "./tests/ts_package_release_contract.sh",
+    "example": "tsc -p tsconfig.test.json && node dist-test/examples/basic.js",
+    "check": "npm run typecheck && npm run build && npm run test:unit && npm run test:package"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.0",
+    "typescript": "5.8.3"
+  }
+}
