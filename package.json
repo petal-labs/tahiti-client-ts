@@ -8,6 +8,19 @@
     "type": "git",
     "url": "https://github.com/petal-labs/tahiti-client-ts.git"
   },
+  "homepage": "https://github.com/petal-labs/tahiti-client-ts#readme",
+  "bugs": {
+    "url": "https://github.com/petal-labs/tahiti-client-ts/issues"
+  },
+  "keywords": [
+    "tahiti",
+    "sandbox",
+    "agent",
+    "mtls",
+    "tls13",
+    "pqc",
+    "petal-labs"
+  ],
   "engines": {
     "node": ">=24.0.0"
   },

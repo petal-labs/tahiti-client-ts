@@ -134,6 +134,11 @@ npm run test:package   # Pack npm tarball and verify external TypeScript + Node.
 npm run test:live      # Live Tahiti service integration test (requires TAHITI_LIVE_URL + TLS env vars)
 ```
 
+## Contributing & Security
+
+- See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) for development setup and contribution guidelines.
+- Report security vulnerabilities privately following [`SECURITY.md`](SECURITY.md).
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
